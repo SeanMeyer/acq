@@ -20,6 +20,10 @@ repos:
     rev: v1.5.0
     hooks:
       - id: detect-secrets
+        # The baseline holds findings already reviewed as placeholders or test
+        # fixtures, so only new ones fail. Regenerate it after a review with
+        # `detect-secrets scan --baseline .secrets.baseline`.
+        args: [--baseline, .secrets.baseline]
         exclude: '(pnpm-lock\.yaml|uv\.lock)$'
 
   - repo: local
